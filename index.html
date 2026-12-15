@@ -45,7 +45,42 @@ main:has(#discover:not([hidden])) :is(header,footer,#panel,#warning,#note,#nova)
 #change{padding:.7cqw}
 #trialScore{position:absolute;bottom:10%;left:4%;color:#ffda92;z-index:2}
 </style>
-<div id=discover inert><section id=arrival><button id=skipArrival>Skip</button><div><small>MYTHFORGE</small><strong id=arrivalName></strong><span id=arrivalTitle></span></div></section><div id=sigil></div><div id=top></div><article><small id=eyebrow>MYTHFORGE　 /　 STARFALL</small><div id=content></div><div id=saveWarning class=sub></div></article><div id=legend><small id=edition>FIRST BOND</small><span id=species></span><div id=honor></div></div></div><div id=trialScore></div>
+<style>
+#loadingArena{position:fixed;inset:0;z-index:999;display:grid;place-content:center;text-align:center;font:16px system-ui;background:#061320ee;color:#ffe2a4;padding:24px}
+@media(pointer:coarse),(max-width:800px){
+#discover #top button,#discover article button,#panel button{font-size:max(12px,1.6cqw);min-height:34px}
+#discover article{max-height:96%;overflow-y:auto;touch-action:pan-y;width:49%}
+#discover textarea{font-size:16px}
+#mix,#launcher{display:none!important}
+#touchPad button{font-size:13px;min-height:38px;-webkit-touch-callout:none;-webkit-user-select:none}
+#touchPad button:last-child{bottom:110%;min-width:42px}
+#discover p,#discover .sub{font-size:max(12px,1.55cqw)}
+}
+@media(orientation:portrait) and (max-width:1000px){
+body{font:15px system-ui}
+main:has(#discover:not([hidden])){height:100dvh;aspect-ratio:auto}
+#discover #top{top:2%;font-size:12px}
+#discover article{left:5%;width:90%;max-height:81%;top:52%;padding:14px;background:#061420ed;border-radius:12px}
+#discover article button,#discover #top button,#discover input{font-size:15px;min-height:44px;padding:8px}
+#discover article h2{font-size:32px!important}#discover #eyebrow{font-size:10px}#discover p,#discover .sub{font-size:15px;margin:12px 0}
+#discover textarea{min-height:90px;width:100%}
+#discover #legend,#discover #sigil{display:none}
+main:has(#discover[hidden]){overflow:visible;height:min(96vw,56dvh);aspect-ratio:auto;transform:translateY(-6dvh)}
+#panel{bottom:0!important;width:100%!important;left:0!important;padding:12px!important;height:auto!important;background:#04101aed!important}
+#panel #title{font-size:19px}#panel #rules,#panel #report{font:12px/1.35 system-ui;white-space:normal}
+#panel button{min-height:42px;font-size:14px}
+
+#touchPad button:nth-child(5),#touchPad button:nth-child(8){grid-column:5!important}
+#touchPad button:nth-child(6),#touchPad button:nth-child(9){grid-column:6!important}
+#touchPad button:nth-child(7),#touchPad button:nth-child(10){grid-column:7!important}
+main:has(#discover[hidden])::before{content:"MYTHFORGE   •   Hold arrows to move · Tap Hit to attack";position:absolute;bottom:106%;width:100%;text-align:center;color:#ffdc99;font:14px system-ui}
+main:has(#discover[hidden]):has(#panel[hidden]) #touchPad{top:105%;bottom:auto;grid-template-columns:repeat(7,1fr);gap:3px}
+
+#touchPad button{font-size:11px;padding:0;min-height:46px}
+#touchPad button:last-child{bottom:110%;left:calc(50% - 22px);width:44px}
+#panel{max-height:100%;overflow:auto}
+}
+</style><div id="loadingArena" role="status">Loading Mythforge · Preparing the 3D arena…</div><script>setTimeout(()=>{const el=document.getElementById("loadingArena");if(el)el.textContent="Still loading. Check your connection and reload if the arena does not open."},22000)</script><div id=discover inert><section id=arrival><button id=skipArrival>Skip</button><div><small>MYTHFORGE</small><strong id=arrivalName></strong><span id=arrivalTitle></span></div></section><div id=sigil></div><div id=top></div><article><small id=eyebrow>MYTHFORGE　 /　 STARFALL</small><div id=content></div><div id=saveWarning class=sub></div></article><div id=legend><small id=edition>FIRST BOND</small><span id=species></span><div id=honor></div></div></div><div id=trialScore></div>
 <style>#content h2,#content p{white-space:pre-line;overflow-wrap:anywhere}#content h2{font-size:3.65cqw}#discover #content h2{line-height:1.1}#content input{max-width:22cqw}#content textarea{display:block}#levels{display:none}#rules[hidden]{display:none}#rules{white-space:pre-line}#discover:not([hidden])~#trialScore{display:none}</style>
 <style>
 #mix{position:absolute;z-index:10;left:4%;top:2%;display:flex;gap:.45cqw}
@@ -557297,7 +557332,7 @@ function dailyRoll(seed){
 }
 async function readBond(){
  const w=kbProvider||getWallet()
- if(!w)throw Error("Open MetaMask in Chrome.")
+ if(!w)throw Error("Open this link in MetaMask → Explore → Browser. Select KUB Mainnet, then tap Load KUB guardian.")
  if(BigInt(await w.request({method:"eth_chainId"}))!==96n)throw Error("Select KUB Mainnet.")
  const p=new ethers.BrowserProvider(w)
  if(ethers.keccak256(await p.getCode(ADDRESS))!==CODE_HASH)throw Error("Contract check failed.")
@@ -557352,7 +557387,7 @@ function setup($, preview, enter, cue, pause) {
 	function page(title, sub) {
 		box.replaceChildren();
 		top.replaceChildren();
-		if(!live){node("span","DEMO",top);btn("Open KUB Mainnet",()=>window.open("?mainnet","_blank","noopener"),top).className="kub"}
+		if(!live){node("span","DEMO",top);btn("Open KUB Mainnet",()=>location.assign("?mainnet"),top).className="kub"}
 		if (false) {
 			const other = s.who === "A" ? "B" : "A";
 			btn("Switch to " + other, () => {
@@ -558140,8 +558175,13 @@ function fight(type){return checkFight(type)} function startMatch(type) {
 	if(live){
  s=fresh()
  page("Mythforge","KUB MAINNET")
- node("p","Load your guardian. New players will take a short quiz. No payment to connect.")
- btn("Load KUB guardian",()=>connectKub(),box,true)
+ node("p","Select KUB Mainnet in your wallet. Connecting is free.")
+ if(!getWallet() && matchMedia("(pointer:coarse)").matches){
+ const url="https://jacksonxbt.github.io/mythforge-kub-arcade/?mainnet"
+ node("p","Copy the game link and paste it into MetaMask → Explore → Browser. Then tap Load KUB guardian.")
+ const copy=btn("Copy game link",async()=>{try{await navigator.clipboard.writeText(url);copy.textContent="Copied · Open MetaMask"}catch{node("p",url).style.overflowWrap="anywhere"}},box,true)
+ btn("Back to free play",()=>location.assign(location.pathname))
+ }else btn("Load KUB guardian",()=>connectKub(),box,true)
  }else if(new URLSearchParams(location.search).has("quiz"))quiz()
  else if (new URLSearchParams(location.search).has("guide")) guide(Math.max(0, forms.indexOf(new URLSearchParams(location.search).get("guide"))));
 	else home();
@@ -558752,7 +558792,7 @@ async function start() {
 		preserveDrawingBuffer: true
 	});
 	main.append(r.domElement);
-	r.setPixelRatio(Math.min(devicePixelRatio, 1.3));
+	r.setPixelRatio(Math.min(devicePixelRatio, matchMedia("(pointer:coarse)").matches ? 1 : 1.3));
 	const root = new Group();
 	scene.add(root);
 	const load = async (url) => {
@@ -559614,7 +559654,7 @@ async function start() {
 		$("go").disabled = false;
 		$("go").textContent = "Fight · Enter";
 		$("go").onclick = toggle;
-		$("discover").removeAttribute("inert");
+		$("discover").removeAttribute("inert");$("loadingArena")?.remove();requestAnimationFrame(fit);
 		const seal = new Mesh(new RingGeometry(577, 600, 10), new MeshBasicMaterial({
 			color: 0xffcf66,
 			side: 2
@@ -559883,9 +559923,10 @@ for(const [code,title,slot] of [["KeyW","↑",2],["KeyA","←",4],["KeyS","↓",
 		function fit() {
 			r.setSize(main.clientWidth, main.clientHeight);
 			cam.aspect = main.clientWidth / main.clientHeight;
+cam.fov = $("discover").hidden && matchMedia("(orientation:portrait) and (max-width:1000px)").matches ? 360/Math.PI*Math.atan(Math.tan(14*Math.PI/180)*16/9/cam.aspect) : 28;
 			cam.updateProjectionMatrix();
 		}
-		onresize = fit;
+		onresize = fit;new ResizeObserver(fit).observe(main);
 		fit();
 		const portal = arrival(scene);
 		const finishFX = finale(scene, sound), bell = bronzeBell(scene, sound), weather = elements(scene, sound);

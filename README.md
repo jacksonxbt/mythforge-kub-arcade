@@ -4,7 +4,7 @@ A 3D guardian arena for AI Arcade on KUB Chain.
 [Play now](https://jacksonxbt.github.io/mythforge-kub-arcade/) · [Quiz](https://jacksonxbt.github.io/mythforge-kub-arcade/?quiz) · [KUB Mainnet](https://jacksonxbt.github.io/mythforge-kub-arcade/?mainnet) · [Demo video](https://jacksonxbt.github.io/mythforge-kub-arcade/Gameplay.mp4) · [Pitch deck](https://jacksonxbt.github.io/mythforge-kub-arcade/Mythforge.pdf)
 
 ## Play
-Serve this folder with a static web server. Open index.html for free play, ?quiz for the quiz and ?mainnet for wallet play. Use Quick fight to skip the quiz. On a phone, landscape works best. Use WASD to move, J K L to attack, Shift to dash, Space to guard and U for Nova after three hits.
+Serve this folder with a static web server. Open index.html for free play, ?quiz for the quiz and ?mainnet for wallet play. Use Quick fight to skip the quiz. On mobile, hold the arrows to move and tap the attack buttons. For KUB, open the Mainnet link inside the MetaMask browser and select KUB Mainnet. Use WASD to move, J K L to attack, Shift to dash, Space to guard and U for Nova after three hits.
 
 ## Source
 The readable game module, Three.js and embedded audio are in index.html. Search for function match( for combat and function kubMenu( for wallet play. See contracts for Solidity and Sun-Halo-proof.md for mainnet evidence. Only the guardian binding and daily seed from Eclipse.sol are used in this arena. Its score puzzle is separate. No on-chain arena scoring is claimed.
